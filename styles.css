@@ -494,9 +494,12 @@ input:disabled, select:disabled { background: #f8fafc; color: var(--muted); curs
 
 @media (max-width: 860px) {
   .topbar { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .brand-text { min-width: 0; }
   .brand-mark { width: 40px; height: 40px; flex-basis: 40px; font-size: 19px; }
-  .brand-text h1 { font-size: 16px; }
+  .brand-text h1 { font-size: 15px; line-height: 1.35; white-space: normal; }
   .brand-text p { display: none; }
+  .demo-badge { font-size: 11px; padding: 2px 9px; }
   .demo-strip { padding: 8px 14px; font-size: 11.5px; }
   .layout { grid-template-columns: minmax(0, 1fr); padding: 12px 14px 32px; gap: 14px; }
   .sidebar {
