@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="نسخة تجريبية من نظام إدارة البيع بالتقسيط: العملاء والكفلاء والعقود والأقساط والتحصيل والمتأخرات.">
+<title>نظام إدارة البيع بالتقسيط — نسخة تجريبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">ت</div>
+    <div class="brand-text">
+      <h1>نظام إدارة البيع بالتقسيط</h1>
+      <p>العملاء والكفلاء والعقود والأقساط والتحصيل</p>
+    </div>
+    <span class="demo-badge">نسخة تجريبية</span>
+  </div>
+  <div class="topbar-actions">
+    <div class="role-switch" role="group" aria-label="تبديل دور المستخدم">
+      <button type="button" data-action="set-role" data-role="admin" class="is-active">مدير النظام</button>
+      <button type="button" data-action="set-role" data-role="cashier">كاشير</button>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm" data-action="reset-demo">إعادة تعيين البيانات</button>
+  </div>
+</header>
+
+<div class="demo-strip">
+  <strong>نسخة تجريبية للعرض</strong>
+  <span>البيانات وهمية بالكامل ومحفوظة في متصفحك فقط، وليست بيانات شركة حقيقية.</span>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-item" data-action="nav" data-view="dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+      <span>لوحة التحكم</span>
+    </button>
+    <button type="button" class="nav-item" data-action="nav" data-view="customers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H2v-1Zm15.4-4.6c2.7.4 4.6 2.3 4.6 4.6v1h-4v-1c0-1.7-.6-3.3-1.6-4.5l1-.1Z"/></svg>
+      <span>العملاء والكفلاء</span>
+    </button>
+    <button type="button" class="nav-item" data-action="nav" data-view="contracts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2Zm8 1.5V8h4.5L14 3.5ZM8 11h8v1.6H8V11Zm0 3.4h8V16H8v-1.6Zm0 3.4h5.5v1.6H8v-1.6Z"/></svg>
+      <span>العقود</span>
+    </button>
+    <button type="button" class="nav-item" data-action="nav" data-view="collections">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2V6Zm2 2v8h16V8H4Zm8 1.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg>
+      <span>التحصيل</span>
+    </button>
+    <button type="button" class="nav-item" data-action="nav" data-view="arrears">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2Zm1 14h-2v2h2v-2Zm0-7h-2v5h2V9Z"/></svg>
+      <span>المتأخرات</span>
+    </button>
+    <div class="sidebar-foot">
+      <p class="sidebar-role">الدور الحالي: <strong id="role-label">مدير النظام</strong></p>
+      <p>البيانات محفوظة محليًا في هذا المتصفح (localStorage) وتُفقد عند مسح بيانات المتصفح.</p>
+    </div>
+  </nav>
+
+  <main class="view" id="view" aria-live="polite"></main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
